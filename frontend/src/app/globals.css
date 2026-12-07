@@ -1,23 +1,23 @@
 :root {
-  --bg-canvas: #f6f4f0;
+  --bg-canvas: #f5f6f4;
   --bg-surface: #ffffff;
-  --bg-muted: #ede9e2;
+  --bg-muted: #eceee9;
   --bg-navy: #18181b;
-  --primary: #c2410c;
-  --primary-hover: #9a3412;
-  --primary-soft: #fff7ed;
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-soft: #f0fdfa;
   --emerald: #0d9488;
   --emerald-dark: #0f766e;
   --emerald-soft: #f0fdfa;
-  --amber: #d97706;
+  --amber: #b45309;
   --amber-soft: #fef3c7;
   --rose: #be123c;
   --rose-soft: #fff1f2;
   --text-primary: #18181b;
   --text-secondary: #52525b;
   --text-muted: #71717a;
-  --border: #e4e0d8;
-  --border-strong: #d4cfc4;
+  --border: #e2e4df;
+  --border-strong: #cfd3cc;
   --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.06);
   --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.08);
   --shadow-lg: 0 18px 42px rgba(24, 24, 27, 0.14);
@@ -211,7 +211,7 @@ textarea {
 .card-hover:hover {
   transform: translateY(-4px);
   box-shadow: 0 14px 30px rgba(24, 24, 27, 0.09);
-  border-color: #fb923c;
+  border-color: #5eead4;
 }
 
 .card-highlight-emerald {
@@ -221,7 +221,7 @@ textarea {
 }
 
 .card-highlight-navy {
-  background: linear-gradient(135deg, #18181b 0%, #27272a 60%, #7c2d12 135%);
+  background: linear-gradient(135deg, #141416 0%, #18181b 58%, #064e3b 135%);
   color: #ffffff;
   border: none;
 }
@@ -243,7 +243,7 @@ textarea {
 .pill-navy {
   background: var(--primary-soft);
   color: var(--primary);
-  border: 1px solid #fed7aa;
+  border: 1px solid #99f6e4;
 }
 
 .pill-emerald {
@@ -306,17 +306,17 @@ textarea {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
   color: #ffffff;
   box-shadow:
-    0 4px 12px rgba(194, 65, 12, 0.28),
+    0 4px 12px rgba(15, 118, 110, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: linear-gradient(135deg, #9a3412 0%, #c2410c 100%);
+  background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
   box-shadow:
-    0 8px 20px rgba(194, 65, 12, 0.36),
+    0 8px 20px rgba(15, 118, 110, 0.36),
     inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
@@ -351,9 +351,9 @@ textarea {
 
 .btn-outline:hover:not(:disabled) {
   background: var(--primary-soft);
-  border-color: #fb923c;
+  border-color: #2dd4bf;
   color: var(--primary);
-  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.12);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.12);
 }
 
 .btn-ghost {
@@ -392,7 +392,7 @@ textarea {
 .input:focus,
 .select:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.15);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
 }
 
 .field-label {
@@ -424,7 +424,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(194, 65, 12, 0.28);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
   flex-shrink: 0;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -442,7 +442,7 @@ textarea {
 }
 
 .login-hero {
-  background: linear-gradient(145deg, #18181b 0%, #27272a 55%, #431407 125%);
+  background: linear-gradient(145deg, #111315 0%, #18181b 55%, #064e3b 130%);
   color: #ffffff;
   padding: 48px 56px;
   display: flex;
@@ -458,7 +458,7 @@ textarea {
   width: 440px;
   height: 440px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(234, 88, 12, 0.26) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, transparent 70%);
   bottom: -130px;
   right: -110px;
   pointer-events: none;
@@ -482,7 +482,7 @@ textarea {
 .hero-stat-box:hover {
   transform: translateY(-2px);
   background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(253, 186, 116, 0.45);
+  border-color: rgba(94, 234, 212, 0.45);
 }
 
 .login-panel {
@@ -577,7 +577,7 @@ textarea {
   flex: 1;
   min-height: calc(100vh - 64px);
   background:
-    radial-gradient(circle at top right, rgba(194, 65, 12, 0.05), transparent 45%),
+    radial-gradient(circle at top right, rgba(13, 148, 136, 0.05), transparent 45%),
     var(--bg-canvas);
 }
 
@@ -643,11 +643,11 @@ textarea {
 }
 
 .nav-item.active {
-  background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
+  background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
   border-color: rgba(255, 255, 255, 0.16);
   color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 6px 16px rgba(194, 65, 12, 0.35);
+  box-shadow: 0 6px 16px rgba(13, 148, 136, 0.32);
 }
 
 .sidebar .pill-slate {
@@ -705,7 +705,7 @@ textarea {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary) 0%, var(--amber) 100%);
+  background: linear-gradient(90deg, #0f766e 0%, #14b8a6 100%);
   border-radius: var(--radius-full);
   transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -731,7 +731,7 @@ textarea {
 
 .step-box.active-goal {
   background: var(--primary-soft);
-  border-color: #fdba74;
+  border-color: #5eead4;
 }
 
 /* Car Visual Banner */
