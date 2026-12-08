@@ -18,15 +18,22 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     // Strip libpq sslmode param so node-postgres respects explicit ssl config without verify-full self-signed chain failure
     parsed.searchParams.delete('sslmode');
 
+    const isServerless = process.env.VERCEL === '1';
+    if (isServerless && parsed.hostname.endsWith('.pooler.supabase.com') && (!parsed.port || parsed.port === '5432')) {
+      // Supabase Session Pooler (5432) caps total clients at 15; Transaction Pooler (6543) supports serverless concurrency.
+      parsed.port = '6543';
+    }
+
     const rejectUnauthorized =
       this.configService.get<string>('POSTGRES_SSL_REJECT_UNAUTHORIZED') === 'true';
 
     this.pool = new Pool({
       connectionString: parsed.toString(),
       ssl: { rejectUnauthorized },
-      max: 20,
-      idleTimeoutMillis: 30_000,
+      max: isServerless ? 3 : 20,
+      idleTimeoutMillis: isServerless ? 5_000 : 30_000,
       connectionTimeoutMillis: 10_000,
+      allowExitOnIdle: isServerless,
     });
 
     this.pool.on('error', (err) => {
