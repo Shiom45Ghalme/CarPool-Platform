@@ -83,9 +83,9 @@ export class PoolsRepository {
               budget_bracket, zone_id, showroom_price, target_buyers, token_amount,
               color_hex, status, closes_at
        FROM public.pools
-       WHERE ${isUuid ? 'id = $1::uuid OR slug = $1' : 'slug = $1'}
+       WHERE ${isUuid ? 'id = $1::uuid OR slug = $2' : 'slug = $1'}
        LIMIT 1`,
-      [idOrSlug],
+      isUuid ? [idOrSlug, idOrSlug] : [idOrSlug],
     );
     if (!pool) return null;
     const hydrated = await this.hydratePools([pool]);
