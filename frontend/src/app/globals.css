@@ -741,7 +741,7 @@ textarea {
 
 /* Car Visual Banner */
 .car-visual {
-  height: 140px;
+  height: 168px;
   border-radius: var(--radius-sm);
   background: linear-gradient(145deg, #1b222c 0%, #101419 100%);
   border: 1px solid var(--border);
@@ -750,19 +750,44 @@ textarea {
   justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: 12px;
+  padding: 0;
+}
+
+.car-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 13, 18, 0.55) 0%,
+    rgba(10, 13, 18, 0.05) 45%,
+    rgba(10, 13, 18, 0.65) 100%
+  );
+  pointer-events: none;
+}
+
+.car-photo {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-hover:hover .car-photo {
+  transform: scale(1.05);
 }
 
 .car-visual-badge {
   position: absolute;
   top: 10px;
   left: 10px;
+  z-index: 2;
+  backdrop-filter: blur(8px);
 }
 
 .car-visual-timer {
   position: absolute;
   bottom: 10px;
   right: 10px;
+  z-index: 2;
+  backdrop-filter: blur(8px);
 }
 
 /* Tables */

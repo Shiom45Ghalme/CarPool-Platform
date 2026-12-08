@@ -41,7 +41,7 @@ export default function AdminOverviewPage() {
     {
       href: '/admin/escrow',
       title: 'Escrow & Loan Pre-Approvals',
-      desc: 'Monitor ₹5,000 refundable tokens and trigger instant refunds.',
+      desc: 'Monitor buyer financing pre-approvals and legacy escrow records.',
     },
     {
       href: '/admin/users',

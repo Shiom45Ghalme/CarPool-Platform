@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { AppShell } from '@/components/AppShell';
+import { CarSilhouette } from '@/components/CarSilhouette';
 import { Modal } from '@/components/Modal';
 import { auctionsApi } from '@/lib/api';
 import { formatCountdown, formatInr, relativeTimeAgo } from '@/lib/formatters';
@@ -187,9 +188,10 @@ export default function WeeklyAuctionPage() {
                   style={{ display: 'flex' }}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="car-visual mb-3" style={{ height: 132 }}>
+                      <CarSilhouette model={lot.model} />
                       <span
-                        className={`pill ${
+                        className={`pill car-visual-badge ${
                           isClosed
                             ? 'pill-navy'
                             : lot.status === 'Closing Soon'
@@ -199,10 +201,12 @@ export default function WeeklyAuctionPage() {
                       >
                         {lot.status}
                       </span>
-                      <span className="text-xs text-muted tabular">{lot.committedBuyers} Buyers</span>
+                      <span className="pill pill-slate car-visual-timer tabular">
+                        {lot.committedBuyers} Buyers
+                      </span>
                     </div>
 
-                    <h3 className="font-display text-lg font-bold mt-3">{lot.model}</h3>
+                    <h3 className="font-display text-lg font-bold">{lot.model}</h3>
                     <div className="text-xs text-muted mt-1">
                       {lot.variant} • {zone?.zoneName ?? lot.zoneId} ({zone?.rtoCode ?? ''})
                     </div>

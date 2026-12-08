@@ -2,9 +2,10 @@
 
 import React, { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { Lock, Upload } from 'lucide-react';
+import { CheckCircle2, Upload } from 'lucide-react';
 import { AppShell } from '@/components/AppShell';
 import { BuyerFlowStepper } from '@/components/BuyerFlowStepper';
+import { CarSilhouette } from '@/components/CarSilhouette';
 import { checkoutApi, poolsApi } from '@/lib/api';
 import { calcClientEmi, formatInr } from '@/lib/formatters';
 import type { CarPool } from '@/lib/types';
@@ -13,7 +14,7 @@ import { useCarPool } from '@/context/carpool-context';
 export default function BuyerCheckoutPage() {
   const params = useParams<{ poolId: string }>();
   const router = useRouter();
-  const { user, zones, showToast } = useCarPool();
+  const { zones, showToast } = useCarPool();
 
   const [pool, setPool] = useState<CarPool | null>(null);
   const [loading, setLoading] = useState(true);
@@ -25,16 +26,7 @@ export default function BuyerCheckoutPage() {
   const [uploadedDocName, setUploadedDocName] = useState<string | null>(null);
   const [uploadingDoc, setUploadingDoc] = useState(false);
 
-  const [paymentMethod, setPaymentMethod] = useState<'UPI' | 'NETBANKING' | 'CARD'>('UPI');
-  const [upiId, setUpiId] = useState('');
   const [submitting, setSubmitting] = useState(false);
-
-  useEffect(() => {
-    if (user && !upiId) {
-      const handle = user.email.split('@')[0] || 'buyer';
-      setUpiId(`${handle}@okhdfcbank`);
-    }
-  }, [user, upiId]);
 
   useEffect(() => {
     poolsApi
@@ -60,27 +52,20 @@ export default function BuyerCheckoutPage() {
     }
   };
 
-  const handleLockToken = async (e: React.FormEvent) => {
+  const handleConfirmSpot = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!pool) return;
     setSubmitting(true);
     try {
-      const zone = zones.find((z) => z.id === pool.zoneId);
-      const areaLabel = zone ? `${zone.zoneName} (${zone.primaryPincode})` : pool.zoneId;
-      const res = await checkoutApi.lockToken({
-        poolId: pool.id,
-        areaLabel,
-        paymentMethod,
-        upiId: paymentMethod === 'UPI' ? upiId : undefined,
-        loanPreApproved,
-        downPaymentPct,
-        tenureMonths,
-        loanDocPath: uploadedDocPath,
-      });
-      showToast(`Token locked! Escrow Receipt: ${res.receiptCode}`);
+      if (!pool.isMember) {
+        const zone = zones.find((z) => z.id === pool.zoneId);
+        const areaLabel = zone ? `${zone.zoneName} (${zone.primaryPincode})` : pool.zoneId;
+        await poolsApi.watch(pool.id, areaLabel);
+      }
+      showToast(`Pool spot confirmed for ${pool.model}! Zero booking token required.`);
       router.push(`/buyer/unlock/${pool.id}`);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : 'Checkout failed', true);
+      showToast(err instanceof Error ? err.message : 'Confirmation failed', true);
     } finally {
       setSubmitting(false);
     }
@@ -90,7 +75,7 @@ export default function BuyerCheckoutPage() {
     return (
       <AppShell>
         <BuyerFlowStepper activeStep={4} poolId={params.poolId} />
-        <div className="card">{loading ? 'Loading checkout...' : 'Pool not found.'}</div>
+        <div className="card">{loading ? 'Loading financing & spot confirmation...' : 'Pool not found.'}</div>
       </AppShell>
     );
   }
@@ -103,38 +88,48 @@ export default function BuyerCheckoutPage() {
     <AppShell>
       <BuyerFlowStepper activeStep={4} poolId={pool.id} />
 
-      <form onSubmit={(e) => void handleLockToken(e)} className="grid-split">
+      <form onSubmit={(e) => void handleConfirmSpot(e)} className="grid-split">
         <div className="flex-col gap-5">
-          {/* Escrow Guarantee */}
+          {/* Zero-Token Spot Confirmation */}
           <section className="card">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="pill pill-navy">Verified Commitment • Escrow Protected</span>
-              <span className="pill pill-emerald">100% Refundable</span>
+              <span className="pill pill-navy">Verified Group Booking</span>
+              <span className="pill pill-emerald">Zero Booking Token</span>
             </div>
-            <h1 className="font-display text-2xl font-bold mt-3">Lock Your Pool Spot</h1>
+            <h1 className="font-display text-2xl font-bold mt-3">Confirm Your Pool Spot</h1>
             <p className="text-sm text-secondary mt-1">
-              A small refundable token prevents last-minute drop-outs so dealers give binding
-              wholesale quotes.
+              Join this regional buyer cohort with zero upfront token fee. Pay only directly to the
+              winning dealership at delivery.
             </p>
 
             <div className="card mt-4" style={{ background: 'var(--bg-canvas)' }}>
               <div className="flex items-center justify-between gap-3 flex-wrap">
-                <div>
-                  <div className="font-bold">{pool.model}</div>
-                  <div className="text-xs text-muted mt-1">
-                    {pool.variant} • {zone?.zoneName ?? pool.zoneId}
+                <div className="flex items-center gap-3">
+                  <div
+                    style={{
+                      width: 108,
+                      height: 68,
+                      borderRadius: 10,
+                      overflow: 'hidden',
+                      border: '1px solid var(--border)',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <CarSilhouette model={pool.model} width={108} height={68} />
+                  </div>
+                  <div>
+                    <div className="font-bold">{pool.model}</div>
+                    <div className="text-xs text-muted mt-1">
+                      {pool.variant} • {zone?.zoneName ?? pool.zoneId}
+                    </div>
                   </div>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <div className="text-xs text-muted">Refundable Escrow Token</div>
-                  <div className="font-display text-xl font-bold text-primary tabular">
-                    {formatInr(pool.tokenAmount)}
+                  <div className="text-xs text-muted">Upfront Booking Fee</div>
+                  <div className="font-display text-xl font-bold text-emerald tabular">
+                    ₹0 (Free)
                   </div>
                 </div>
-              </div>
-              <div className="text-xs text-emerald mt-3">
-                Held in RBI-compliant nodal escrow. Auto-refunded instantly if pool closes below
-                target or you reject the winning dealer quote.
               </div>
             </div>
           </section>
@@ -145,7 +140,7 @@ export default function BuyerCheckoutPage() {
               <div>
                 <h2 className="font-display text-lg font-bold">Instant Loan Pre-Approval Check</h2>
                 <p className="text-xs text-secondary mt-1">
-                  Boosts pool credibility with dealers by flagging verified financing capacity.
+                  Optional financing estimate to speed up dealership paperwork once you unlock the deal.
                 </p>
               </div>
               <label className="flex items-center gap-2 text-sm font-semibold">
@@ -225,44 +220,10 @@ export default function BuyerCheckoutPage() {
               </div>
             ) : null}
           </section>
-
-          {/* Payment Method */}
-          <section className="card">
-            <h2 className="font-display text-lg font-bold mb-3">Select Payment Method</h2>
-            <div className="flex gap-2 flex-wrap mb-4">
-              {(['UPI', 'NETBANKING', 'CARD'] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  className={`btn btn-sm ${paymentMethod === m ? 'btn-navy' : 'btn-outline'}`}
-                  onClick={() => setPaymentMethod(m)}
-                >
-                  {m === 'UPI' ? 'UPI (GPay / PhonePe)' : m === 'NETBANKING' ? 'Net Banking' : 'Card'}
-                </button>
-              ))}
-            </div>
-
-            {paymentMethod === 'UPI' ? (
-              <div>
-                <label className="field-label">UPI ID</label>
-                <input
-                  className="input"
-                  value={upiId}
-                  onChange={(e) => setUpiId(e.target.value)}
-                  placeholder="name@okhdfcbank"
-                  required
-                />
-              </div>
-            ) : (
-              <p className="text-sm text-secondary">
-                Protected by CarPool Nodal Escrow via NestJS transaction service.
-              </p>
-            )}
-          </section>
         </div>
 
         <aside className="card">
-          <h2 className="font-display text-lg font-bold">Order Summary</h2>
+          <h2 className="font-display text-lg font-bold">Booking Summary</h2>
           <div className="flex-col gap-3 mt-4">
             <div className="flex justify-between text-sm">
               <span className="text-secondary">Vehicle Pool</span>
@@ -280,8 +241,8 @@ export default function BuyerCheckoutPage() {
               className="flex justify-between text-base font-bold pt-3"
               style={{ borderTop: '1px solid var(--border)', paddingTop: 12 }}
             >
-              <span>Payable Now (Escrow)</span>
-              <span className="tabular">{formatInr(pool.tokenAmount)}</span>
+              <span>Booking Token Required</span>
+              <span className="text-emerald tabular">₹0 (Free)</span>
             </div>
           </div>
 
@@ -290,12 +251,8 @@ export default function BuyerCheckoutPage() {
             className="btn btn-primary btn-lg w-full mt-5"
             disabled={submitting}
           >
-            <Lock size={15} />
-            {submitting
-              ? 'Locking Escrow Token...'
-              : pool.hasLockedToken
-                ? 'Update Spot / Continue to Deal →'
-                : `Pay ${formatInr(pool.tokenAmount)} & Lock Spot →`}
+            <CheckCircle2 size={16} />
+            {submitting ? 'Confirming Spot...' : 'Confirm Free Spot & View Deal →'}
           </button>
         </aside>
       </form>

@@ -184,10 +184,10 @@ export default function LoginPage() {
             </div>
             <div className="hero-stat-box">
               <div className="text-xs" style={{ color: '#94a3b8' }}>
-                Refundable Token
+                Booking Token Fee
               </div>
               <div className="font-display text-xl font-bold mt-1" style={{ color: '#fff' }}>
-                100% Escrow
+                ₹0 • Free Join
               </div>
             </div>
             <div className="hero-stat-box">
@@ -197,6 +197,19 @@ export default function LoginPage() {
               <div className="font-display text-xl font-bold tabular mt-1" style={{ color: '#fff' }}>
                 {dealerCount} Dealers
               </div>
+            </div>
+          </div>
+
+          <div className="grid-2 mt-5" style={{ gap: 12 }}>
+            <div className="car-visual" style={{ height: 128, borderRadius: 12 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/cars/nexon.jpg" alt="Tata Nexon" className="car-photo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <span className="pill pill-emerald car-visual-badge">Tata Nexon • Save ₹60k</span>
+            </div>
+            <div className="car-visual" style={{ height: 128, borderRadius: 12 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/cars/creta.jpg" alt="Hyundai Creta" className="car-photo" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <span className="pill pill-navy car-visual-badge">Hyundai Creta • Save ₹75k</span>
             </div>
           </div>
         </div>

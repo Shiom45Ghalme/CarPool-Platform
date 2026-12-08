@@ -168,6 +168,25 @@ export default function BuyerDiscoverPage() {
         </div>
       </div>
 
+      {/* Ekatra-Inspired How It Works Strip */}
+      <div className="grid-3 mb-4">
+        <div className="card" style={{ padding: '14px 16px' }}>
+          <div className="text-xs font-bold text-primary">01 • PICK MODEL &amp; RTO ZONE</div>
+          <div className="text-sm font-semibold mt-1">Browse hyper-local pools in {zoneCity}</div>
+          <div className="text-xs text-muted mt-1">Filter by SUV, fuel, or budget—zero spam calls.</div>
+        </div>
+        <div className="card" style={{ padding: '14px 16px' }}>
+          <div className="text-xs font-bold text-primary">02 • POOL WITH LOCAL BUYERS</div>
+          <div className="text-sm font-semibold mt-1">Join free with ₹0 booking token</div>
+          <div className="text-xs text-muted mt-1">More buyers in your cohort unlock higher fleet tiers.</div>
+        </div>
+        <div className="card" style={{ padding: '14px 16px' }}>
+          <div className="text-xs font-bold text-emerald">03 • DEALERS BID LOWER</div>
+          <div className="text-sm font-semibold mt-1">Verified showrooms compete for you</div>
+          <div className="text-xs text-muted mt-1">Unlock wholesale discounts, waivers &amp; fast delivery.</div>
+        </div>
+      </div>
+
       {/* Dream Car Banner */}
       <div className="card card-highlight-emerald mb-4" style={{ padding: '14px 18px' }}>
         <div className="flex items-center justify-between gap-4 flex-wrap">
@@ -277,7 +296,7 @@ export default function BuyerDiscoverPage() {
               >
                 <div>
                   <div className="car-visual">
-                    <CarSilhouette color={p.colorHex} />
+                    <CarSilhouette model={p.model} color={p.colorHex} />
                     <span className="pill pill-emerald car-visual-badge">
                       Active Pool • {p.currentJoined}/{p.targetBuyers} in {zoneCity}
                     </span>

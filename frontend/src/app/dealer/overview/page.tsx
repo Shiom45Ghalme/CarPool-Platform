@@ -52,7 +52,7 @@ export default function DealerOverviewPage() {
           </h1>
           <p className="text-sm text-secondary mt-1">
             Zone: {dealerZone?.zoneName ?? 'All Active Zones'} ({dealerZone?.rtoCode ?? 'MH-12'}) •
-            Receive guaranteed bulk buyer cohorts with pre-verified tokens.
+            Receive guaranteed bulk buyer cohorts with verified buyer demand.
           </p>
         </div>
         <button type="button" className="btn btn-primary" onClick={() => router.push('/dealer/rfqs')}>
@@ -103,7 +103,7 @@ export default function DealerOverviewPage() {
               </div>
             </div>
             <div className="card">
-              <div className="text-xs text-muted">Verified Token Buyers</div>
+              <div className="text-xs text-muted">Verified Cohort Buyers</div>
               <div className="font-display text-2xl font-bold tabular mt-1">
                 {metrics.verifiedTokenBuyersCount}
               </div>

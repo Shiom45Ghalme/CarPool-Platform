@@ -102,11 +102,14 @@ export default function BuyerPoolDetailPage() {
                   style={{
                     background: 'var(--bg-muted)',
                     borderRadius: 10,
-                    padding: 8,
+                    overflow: 'hidden',
+                    width: 140,
+                    height: 86,
                     flexShrink: 0,
+                    border: '1px solid var(--border)',
                   }}
                 >
-                  <CarSilhouette color={pool.colorHex} width={112} height={52} />
+                  <CarSilhouette model={pool.model} color={pool.colorHex} width={140} height={86} />
                 </div>
                 <div style={{ minWidth: 0 }}>
                   <div className="flex gap-2 flex-wrap">
@@ -202,11 +205,10 @@ export default function BuyerPoolDetailPage() {
               {pool.members.map((m) => (
                 <span
                   key={m.id}
-                  className={`pill ${m.tokenPaid ? 'pill-emerald' : 'pill-slate'}`}
+                  className="pill pill-emerald"
                 >
                   <UserCheck size={12} />
                   {m.buyerDisplayName} • {m.areaLabel}
-                  {m.tokenPaid ? ' (Token Locked)' : ''}
                 </span>
               ))}
             </div>
@@ -344,11 +346,11 @@ export default function BuyerPoolDetailPage() {
             className="btn btn-primary btn-lg w-full mt-2"
             onClick={() => router.push(`/buyer/checkout/${pool.id}`)}
           >
-            Lock Spot ({formatInr(pool.tokenAmount)} Token) →
+            Confirm Spot &amp; Financing →
           </button>
 
           <p className="text-xs text-muted mt-3" style={{ textAlign: 'center' }}>
-            100% refundable escrow deposit • Zero dealership spam until bid wins
+            Zero booking fee • Zero dealership spam until bid wins
           </p>
         </aside>
       </div>

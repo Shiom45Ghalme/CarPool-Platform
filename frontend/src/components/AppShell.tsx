@@ -74,7 +74,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { href: '/buyer/location', label: '1. Location & Zone', badge: currentZone?.rtoCode },
     { href: '/buyer/discover', label: '2. Car Discovery & Pools', badge: String(poolCount) },
     { href: `/buyer/pool/${poolSeg}`, label: '3. Live Group Pool' },
-    { href: `/buyer/checkout/${poolSeg}`, label: '4. Token Lock Checkout', badge: '₹5k' },
+    { href: `/buyer/checkout/${poolSeg}`, label: '4. Financing & Spot' },
     { href: `/buyer/unlock/${poolSeg}`, label: '5. Dealer Bid & Unlock', badge: 'Deal' },
     { href: '/buyer/my-pools', label: 'My Joined Pools', badge: String(joinedCount) },
   ];

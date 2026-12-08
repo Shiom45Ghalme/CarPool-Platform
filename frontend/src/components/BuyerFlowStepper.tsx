@@ -19,7 +19,7 @@ export function BuyerFlowStepper({
     { step: 1, label: '1. Location & Zone', href: '/buyer/location' },
     { step: 2, label: '2. Car Discovery', href: '/buyer/discover' },
     { step: 3, label: '3. Live Group Pool', href: `/buyer/pool/${pid}` },
-    { step: 4, label: '4. Token Lock', href: `/buyer/checkout/${pid}` },
+    { step: 4, label: '4. Financing & Spot', href: `/buyer/checkout/${pid}` },
     { step: 5, label: '5. Dealer Bid & Unlock', href: `/buyer/unlock/${pid}` },
   ];
 
